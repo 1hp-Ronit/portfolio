@@ -50,9 +50,9 @@ export const BentoHero: React.FC = () => {
     },
     {
       name: 'Veritas',
-      sub: 'Repo',
+      sub: 'Demo',
       logo: '/logos/neo4j.svg',
-      url: 'https://github.com/1hp-Ronit/Veritas',
+      url: 'https://youtu.be/9rd503tHr6Q?si=D6avMMJRrL1PUc3U',
     },
   ];
 

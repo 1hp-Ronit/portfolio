@@ -3,7 +3,11 @@ import { ArrowUpRight, ExternalLink, Play } from 'lucide-react';
 import { MORE_REPOS, PROJECTS } from '../data/portfolioData';
 import { GitHubLogo } from './BrandIcons';
 
-export const ProjectShowcase: React.FC = () => {
+interface ProjectShowcaseProps {
+  onInspectImage: (src: string, title: string) => void;
+}
+
+export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ onInspectImage }) => {
   const [selectedId, setSelectedId] = useState(PROJECTS[0].id);
   const active = PROJECTS.find((p) => p.id === selectedId) ?? PROJECTS[0];
 
@@ -89,6 +93,33 @@ export const ProjectShowcase: React.FC = () => {
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                   />
+                </div>
+              )}
+
+              {active.screenshots && active.screenshots.length > 0 && (
+                <div
+                  className={
+                    active.screenshots[0].orientation === 'portrait'
+                      ? 'flex flex-wrap gap-3'
+                      : 'grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl'
+                  }
+                >
+                  {active.screenshots.map((shot) => (
+                    <button
+                      key={shot.src}
+                      type="button"
+                      onClick={() => onInspectImage(shot.src, `${active.title} — ${shot.alt}`)}
+                      className={`group overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-black cursor-pointer block ${
+                        shot.orientation === 'portrait' ? 'w-36 sm:w-40 aspect-[9/19.5]' : 'aspect-video w-full'
+                      }`}
+                    >
+                      <img
+                        src={shot.src}
+                        alt={shot.alt}
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                    </button>
+                  ))}
                 </div>
               )}
 

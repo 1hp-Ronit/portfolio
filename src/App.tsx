@@ -23,7 +23,9 @@ export const App: React.FC = () => {
       <main className="flex-1">
         <BentoHero />
 
-        <ProjectShowcase />
+        <ProjectShowcase
+          onInspectImage={(src, title) => setModal({ kind: 'image', src, title })}
+        />
 
         <CredentialsSection
           onInspectCertificate={(src, title) => setModal({ kind: 'image', src, title })}

@@ -10,6 +10,11 @@ export interface ProjectItem {
   liveUrl?: string;
   videoUrl?: string;
   youtubeEmbed?: string;
+  screenshots?: Array<{
+    src: string;
+    alt: string;
+    orientation: 'landscape' | 'portrait';
+  }>;
   note?: string;
 }
 
@@ -112,6 +117,8 @@ export const PROJECTS: ProjectItem[] = [
       'Gemini 2.5 Flash synthesizes ranked investigative leads and flags blind spots; secured with Supabase Auth and Docker Compose.',
     ],
     repoUrl: 'https://github.com/1hp-Ronit/Veritas',
+    videoUrl: 'https://youtu.be/9rd503tHr6Q?si=D6avMMJRrL1PUc3U',
+    youtubeEmbed: 'https://www.youtube.com/embed/9rd503tHr6Q',
   },
   {
     id: 'hunger-games',
@@ -126,6 +133,18 @@ export const PROJECTS: ProjectItem[] = [
       'Persists full round transcripts, private conversation events, and jury tie-breaker votes in SQLite for Pandas analysis.',
     ],
     repoUrl: 'https://github.com/1hp-Ronit/llm-hunger-games',
+    screenshots: [
+      {
+        src: '/images/hungergames-1.jpg',
+        alt: 'AI Hunger Games live arena and elimination battle log',
+        orientation: 'landscape',
+      },
+      {
+        src: '/images/hungergames-2.jpg',
+        alt: 'AI Hunger Games data explorer with round votes and reasoning',
+        orientation: 'landscape',
+      },
+    ],
   },
   {
     id: 'lafz',
@@ -140,6 +159,18 @@ export const PROJECTS: ProjectItem[] = [
       'Persistent Supabase session checks, image uploads, and dark-mode Material UI.',
     ],
     repoUrl: 'https://github.com/1hp-Ronit/Lafz',
+    screenshots: [
+      {
+        src: '/images/lafz-1.jpg',
+        alt: 'Lafz Supabase sign-in screen',
+        orientation: 'portrait',
+      },
+      {
+        src: '/images/lafz-2.jpg',
+        alt: 'Lafz poetry blog feed',
+        orientation: 'portrait',
+      },
+    ],
   },
 ];
 
