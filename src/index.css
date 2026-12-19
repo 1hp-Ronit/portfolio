@@ -104,6 +104,61 @@
   border-radius: 20px;
 }
 
+/* Smooth animated detail panel (grid-row expansion + content settle) */
+.detail-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    margin-top 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 0;
+}
+
+.detail-drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 16px;
+}
+
+.detail-drawer-inner {
+  overflow: hidden;
+}
+
+.detail-drawer[data-open="true"] .detail-drawer-content {
+  animation: drawerContentIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drawerContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Clean horizontal rail scrollbar */
+.horizontal-rail {
+  scrollbar-width: thin;
+  scrollbar-color: #2b2b28 transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-drawer {
+    transition: opacity 150ms ease;
+  }
+  .detail-drawer[data-open="true"] .detail-drawer-content {
+    animation: none;
+  }
+  .bento-interactive:hover {
+    transform: none;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

@@ -4,6 +4,7 @@ export interface ProjectItem {
   year: string;
   stack: string[];
   logo: string;
+  oneLiner: string;
   summary: string;
   architecture: string[];
   repoUrl: string;
@@ -15,7 +16,6 @@ export interface ProjectItem {
     alt: string;
     orientation: 'landscape' | 'portrait';
   }>;
-  note?: string;
 }
 
 export interface AchievementItem {
@@ -62,11 +62,12 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     stack: ['Kotlin', 'Jetpack Compose', 'Room DB', 'BLE / Wi-Fi Direct', 'Express', 'MongoDB'],
     logo: '/logos/kotlin.svg',
+    oneLiner: 'Offline disaster-survival mesh network with duty-cycled gossip sync and rescue dashboard.',
     summary:
-      'Asynchronous, sensor-triggered survival mesh network built for disaster scenarios when cellular and internet infrastructure fail. Avoids Android Doze battery drain with duty-cycled radio discovery and a 5-tap SOS trigger, syncing across devices via stateless anti-entropy gossip (HASH_LIST) and bridging to a live Leaflet rescue dashboard once any device regains connectivity.',
+      'Built for scenarios where cell towers and internet fail. Avoids Android Doze drain via duty-cycled radio discovery and a 5-tap SOS trigger, syncing offline packets via gossip before bridging to a rescue command map.',
     architecture: [
-      'GossipEngine layered over Google Nearby Connections (P2P_CLUSTER) with Ed25519 payload signing.',
-      'BridgeFlushWorker translates collected offline SOS messages via Sarvam AI and streams to Express + MongoDB + WebSockets.',
+      'GossipEngine over Google Nearby Connections (P2P_CLUSTER) using stateless HASH_LIST anti-entropy sync and Ed25519 signing.',
+      'BridgeFlushWorker translates queued SOS payloads via Sarvam AI and streams them to Express, MongoDB, and a live Leaflet heatmap.',
       'Top 13 Finalist at MUJ HackX 4.0 (Team Kairox).',
     ],
     repoUrl: 'https://github.com/1hp-Ronit/HackXMUJ',
@@ -79,42 +80,29 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     stack: ['Python', 'LightGBM', 'SHAP', 'Gemini', 'WhatsApp Cloud API', 'React'],
     logo: '/logos/python.svg',
+    oneLiner: 'Explainable 300–900 alternative credit scoring with WhatsApp consent and multilingual plans.',
     summary:
-      'Alternative-credit safety net that runs when a traditional bureau check returns NO_HIT. Collects granular, revocable WhatsApp consent, queries bank/UPI, telecom, and GST/mandi adapters in parallel, produces a calibrated 300–900 LightGBM score with SHAP explanations, and sends plain-language improvement plans in Hindi, Marathi, and English.',
+      'Sits beside traditional bureau checks when an applicant returns NO_HIT. Collects revocable WhatsApp consent, reads UPI/telecom/GST adapters in parallel, and outputs a SHAP-explained score plus guidance in Hindi, Marathi, and English.',
     architecture: [
-      'Real Meta WhatsApp Cloud API consent webhook + Gemini improvement-plan generator with offline fallbacks.',
-      'Prototype trained on synthetic data with 110 backend/e2e tests (`make test`); external bureau & AA feeds isolated behind adapter interfaces.',
-      'Winning IT Track build at TVS Credit E.P.I.C 8.0.',
+      'Real Meta WhatsApp Cloud API webhook and Gemini improvement-plan generator with automatic offline fallbacks.',
+      'Trained on synthetic data with 110 automated backend/e2e tests (`make test`); external bureau and AA feeds sit behind clean adapters.',
+      '1st Place IT Track build at TVS Credit E.P.I.C 8.0.',
     ],
     repoUrl: 'https://github.com/1hp-Ronit/SakshamEngine',
     videoUrl: 'https://www.youtube.com/live/gWZwUw4o8C8?si=SmrishfpM6sJR45a&t=4478',
   },
   {
-    id: 'pothole',
-    title: 'Pothole Severity Detector',
-    year: '2026',
-    stack: ['YOLOv8', 'PyTorch', 'FastAPI', 'Docker', 'Python'],
-    logo: '/logos/docker.svg',
-    summary:
-      'Automated road-damage detection service using a fine-tuned YOLOv8n model (1.2k+ road images) packaged in Docker and served via a FastAPI /detect endpoint that classifies each detection as minor, moderate, or severe by relative bounding-box area.',
-    architecture: [
-      'mAP50: 0.60 · Precision: 0.62 · Recall: 0.59 (50 epochs on Colab T4 GPU).',
-      'Containerized with Dockerfile and deployed live on Render with an interactive upload UI and Swagger docs.',
-    ],
-    repoUrl: 'https://github.com/1hp-Ronit/pothole-severity-detector',
-    liveUrl: 'https://pothole-severity-detector.onrender.com/ui/',
-  },
-  {
     id: 'veritas',
     title: 'Veritas',
     year: '2026',
-    stack: ['Python', 'FastAPI', 'React 19', 'Gemini 2.5 Flash', 'Neo4j', 'ChromaDB', 'Supabase'],
+    stack: ['Python', 'FastAPI', 'React 19', 'Gemini 2.5 Flash', 'Neo4j', 'ChromaDB'],
     logo: '/logos/neo4j.svg',
+    oneLiner: 'Multimodal RAG case intelligence pairing CLIP/MiniLM retrieval with a Neo4j evidence graph.',
     summary:
-      'Multimodal RAG case intelligence platform that cross-references active investigations against resolved historical cases using Sentence Transformers (all-MiniLM-L6-v2) for text and OpenAI CLIP (clip-vit-base-patch32) for evidence photos.',
+      'Cross-references new investigations against resolved historical cases using Sentence Transformers for narratives and OpenAI CLIP for evidence photos, surfacing ranked leads and blind spots.',
     architecture: [
-      'Vector retrieval in ChromaDB paired with a Neo4j + React Flow (@xyflow/react) knowledge graph linking shared M.O. and tags.',
-      'Gemini 2.5 Flash synthesizes ranked investigative leads and flags blind spots; secured with Supabase Auth and Docker Compose.',
+      'Dual-modal vector search in ChromaDB paired with a Neo4j + React Flow (@xyflow/react) case relationship graph.',
+      'Gemini 2.5 Flash generates ranked leads and explicitly calls out unverified investigative blind spots; secured with Supabase Auth.',
     ],
     repoUrl: 'https://github.com/1hp-Ronit/Veritas',
     videoUrl: 'https://youtu.be/9rd503tHr6Q?si=D6avMMJRrL1PUc3U',
@@ -126,11 +114,12 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     stack: ['Python', 'FastAPI', 'Ollama', 'Flutter Web', 'WebSocket', 'SQLite'],
     logo: '/logos/ollama.svg',
+    oneLiner: 'Multi-agent LLM elimination benchmark across 8 reasoning archetypes over WebSockets.',
     summary:
-      'Multi-agent LLM elimination benchmark where 8 distinct reasoning archetypes (Analyst, Engineer, Poet, Philosopher, Devil’s Advocate, Contrarian, Optimist, Minimalist) answer prompts, hold private hidden side-conversations, and vote each other out across 7 rounds.',
+      'Eight local LLM personality archetypes answer prompts, hold unobservable private side-conversations, and vote each other out across seven rounds to study emergent alliance behavior.',
     architecture: [
-      'Parallel local LLM calls via Ollama streamed over WebSockets to a Flutter Web frontend.',
-      'Persists full round transcripts, private conversation events, and jury tie-breaker votes in SQLite for Pandas analysis.',
+      'Parallel Ollama inference streamed live over FastAPI WebSockets to a Flutter Web arena and data explorer.',
+      'Logs full round transcripts, private DM events, and eliminated-jury tie-breakers in SQLite for Pandas analysis.',
     ],
     repoUrl: 'https://github.com/1hp-Ronit/llm-hunger-games',
     screenshots: [
@@ -147,16 +136,33 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
+    id: 'pothole',
+    title: 'Pothole Severity Detector',
+    year: '2026',
+    stack: ['YOLOv8', 'PyTorch', 'FastAPI', 'Docker', 'Python'],
+    logo: '/logos/docker.svg',
+    oneLiner: 'Dockerized YOLOv8n FastAPI /detect service estimating road damage severity from bounding boxes.',
+    summary:
+      'Fine-tuned YOLOv8n on 1.2k+ road images and wrapped inference in a containerized FastAPI endpoint that classifies each pothole as minor, moderate, or severe from its relative area.',
+    architecture: [
+      'Trained for 50 epochs on Colab T4 GPU (mAP50: 0.60, Precision: 0.62, Recall: 0.59).',
+      'Packaged with Docker and deployed live on Render with an interactive image upload UI and Swagger /detect docs.',
+    ],
+    repoUrl: 'https://github.com/1hp-Ronit/pothole-severity-detector',
+    liveUrl: 'https://pothole-severity-detector.onrender.com/ui/',
+  },
+  {
     id: 'lafz',
     title: 'Lafz',
     year: '2026',
     stack: ['Flutter', 'Dart', 'Supabase', 'BLoC', 'GetIt'],
     logo: '/logos/flutter.svg',
+    oneLiner: 'Clean-architecture Flutter poetry blogging app backed by Supabase Auth, Postgres, and BLoC.',
     summary:
-      'End-to-end Flutter poetry blogging app structured with feature-first clean architecture (data, domain, and presentation layers), BLoC state management, GetIt dependency injection, and Supabase auth + database + storage.',
+      'Feature-first Flutter mobile app separating data, domain, and presentation layers with BLoC state management, GetIt dependency injection, and persistent Supabase authentication and storage.',
     architecture: [
-      'Strict separation of entities, use cases, repository contracts, and BLoC presentation state.',
-      'Persistent Supabase session checks, image uploads, and dark-mode Material UI.',
+      'Strict clean architecture boundaries across entities, repository contracts, use cases, and BLoC presentation state.',
+      'Supports Supabase email auth, session persistence, post creation, and dark-mode Material styling.',
     ],
     repoUrl: 'https://github.com/1hp-Ronit/Lafz',
     screenshots: [
