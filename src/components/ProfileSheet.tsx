@@ -54,7 +54,7 @@ export const ProfileSheet: React.FC<ProfileSheetProps> = ({ onInspectMedia }) =>
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-4 leading-relaxed">
+              <p className="text-sm text-[var(--text-secondary)] mt-4 leading-relaxed">
                 Computer Engineering undergraduate at <strong className="text-[var(--text-primary)]">AIT Pune</strong>.
                 Building mobile apps in Flutter, AI/ML services in Python &amp; FastAPI, and expanding into DevOps,
                 Docker containerization, Linux, and CI/CD pipelines.
@@ -106,14 +106,16 @@ export const ProfileSheet: React.FC<ProfileSheetProps> = ({ onInspectMedia }) =>
               <div className="md:col-span-6 space-y-7">
                 <div>
                   <h3 className="font-display text-base font-semibold mb-3">Education</h3>
-                  <div className="flex gap-4 text-xs">
-                    <div className="w-24 font-mono-tech text-[11px] text-[var(--text-muted)] shrink-0">
+                  <div className="flex gap-4 text-sm">
+                    <div className="w-24 font-mono-tech text-xs text-[var(--text-muted)] shrink-0 pt-0.5">
                       {PROFILE.education.period}
                     </div>
                     <div>
-                      <div className="font-semibold text-sm">{PROFILE.education.institution}</div>
-                      <div className="text-[var(--text-secondary)] mt-0.5">{PROFILE.education.degree}</div>
-                      <div className="font-mono-tech text-[11px] text-[var(--text-primary)] mt-1.5">
+                      <div className="font-semibold">{PROFILE.education.institution}</div>
+                      <div className="text-[var(--text-secondary)] mt-0.5 text-xs">
+                        {PROFILE.education.degree}
+                      </div>
+                      <div className="font-mono-tech text-xs text-[var(--text-primary)] mt-1.5">
                         {PROFILE.education.sgpa}
                       </div>
                     </div>
@@ -122,36 +124,36 @@ export const ProfileSheet: React.FC<ProfileSheetProps> = ({ onInspectMedia }) =>
 
                 <div>
                   <h3 className="font-display text-base font-semibold mb-3">Experience &amp; Competitions</h3>
-                  <div className="space-y-4 text-xs">
+                  <div className="space-y-4 text-sm">
                     <div className="flex gap-4">
-                      <div className="w-24 font-mono-tech text-[11px] text-[var(--text-muted)] shrink-0">
+                      <div className="w-24 font-mono-tech text-xs text-[var(--text-muted)] shrink-0 pt-0.5">
                         OCT 2026
                       </div>
                       <div>
-                        <div className="font-semibold text-sm">TVS Credit E.P.I.C 8.0 · 1st Place</div>
-                        <div className="text-[var(--text-secondary)]">
+                        <div className="font-semibold">TVS Credit E.P.I.C 8.0 · 1st Place</div>
+                        <div className="text-xs text-[var(--text-secondary)] mt-0.5">
                           National IT Challenge winner (60,000+ participants) · ₹1,00,000 + PPI
                         </div>
                       </div>
                     </div>
                     <div className="flex gap-4">
-                      <div className="w-24 font-mono-tech text-[11px] text-[var(--text-muted)] shrink-0">
+                      <div className="w-24 font-mono-tech text-xs text-[var(--text-muted)] shrink-0 pt-0.5">
                         SEP 2026
                       </div>
                       <div>
-                        <div className="font-semibold text-sm">MUJ HackX 4.0 · Top 13 Finalist</div>
-                        <div className="text-[var(--text-secondary)]">
+                        <div className="font-semibold">MUJ HackX 4.0 · Top 13 Finalist</div>
+                        <div className="text-xs text-[var(--text-secondary)] mt-0.5">
                           Team Kairox · Built PulseNet survival mesh network
                         </div>
                       </div>
                     </div>
                     <div className="flex gap-4">
-                      <div className="w-24 font-mono-tech text-[11px] text-[var(--text-muted)] shrink-0">
+                      <div className="w-24 font-mono-tech text-xs text-[var(--text-muted)] shrink-0 pt-0.5">
                         JAN 2026
                       </div>
                       <div>
-                        <div className="font-semibold text-sm">CATALYST · 3rd Position</div>
-                        <div className="text-[var(--text-secondary)]">
+                        <div className="font-semibold">CATALYST · 3rd Position</div>
+                        <div className="text-xs text-[var(--text-secondary)] mt-0.5">
                           Nature Club &amp; IIC · Army Institute of Technology, Pune
                         </div>
                       </div>
@@ -166,11 +168,11 @@ export const ProfileSheet: React.FC<ProfileSheetProps> = ({ onInspectMedia }) =>
                   <h3 className="font-display text-base font-semibold mb-3">Languages, AI &amp; Mobile</h3>
                   <div className="grid grid-cols-4 gap-2.5">
                     {languagesAndAi.map((item) => (
-                      <div key={item.name} className="flex flex-col items-center gap-1">
-                        <div className="w-11 h-11 rounded-xl bg-white/[0.04] border border-[var(--border-subtle)] flex items-center justify-center p-2">
+                      <div key={item.name} className="flex flex-col items-center gap-1.5">
+                        <div className="w-11 h-11 rounded-lg bg-[var(--bg-inset)] flex items-center justify-center p-2">
                           <img src={item.src} alt={item.name} className="w-6 h-6 object-contain" />
                         </div>
-                        <span className="font-mono-tech text-[10px] text-[var(--text-muted)] text-center">
+                        <span className="font-mono-tech text-[11px] text-[var(--text-muted)] text-center">
                           {item.name}
                         </span>
                       </div>
@@ -182,11 +184,11 @@ export const ProfileSheet: React.FC<ProfileSheetProps> = ({ onInspectMedia }) =>
                   <h3 className="font-display text-base font-semibold mb-3">DevOps, Infra &amp; Data</h3>
                   <div className="grid grid-cols-4 gap-2.5">
                     {devopsAndInfra.map((item) => (
-                      <div key={item.name} className="flex flex-col items-center gap-1">
-                        <div className="w-11 h-11 rounded-xl bg-white/[0.04] border border-[var(--border-subtle)] flex items-center justify-center p-2">
+                      <div key={item.name} className="flex flex-col items-center gap-1.5">
+                        <div className="w-11 h-11 rounded-lg bg-[var(--bg-inset)] flex items-center justify-center p-2">
                           <img src={item.src} alt={item.name} className="w-6 h-6 object-contain" />
                         </div>
-                        <span className="font-mono-tech text-[10px] text-[var(--text-muted)] text-center">
+                        <span className="font-mono-tech text-[11px] text-[var(--text-muted)] text-center">
                           {item.name}
                         </span>
                       </div>
@@ -196,33 +198,35 @@ export const ProfileSheet: React.FC<ProfileSheetProps> = ({ onInspectMedia }) =>
               </div>
             </div>
 
-            {/* Subtle Extracurricular Row */}
+            {/* Subtle Extracurricular Row — Flat Hairline Grid (No Nested Cards) */}
             <div className="pt-6 border-t border-[var(--border-subtle)]">
-              <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-3">
+              <div className="flex items-center gap-2 font-mono-tech text-xs uppercase tracking-wider text-[var(--text-muted)] mb-4">
                 <Feather className="w-3.5 h-3.5" /> Extracurricular · Spoken Word &amp; Organizing
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {EXTRACURRICULAR.map((ext) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)]">
+                {EXTRACURRICULAR.map((ext, idx) => (
                   <div
                     key={ext.id}
-                    className="p-3.5 rounded-xl border border-[var(--border-subtle)] bg-white/[0.02] flex flex-col justify-between gap-2"
+                    className={`flex flex-col justify-between gap-2 pt-4 sm:pt-0 ${
+                      idx > 0 ? 'sm:pl-6' : ''
+                    }`}
                   >
                     <div>
-                      <div className="font-mono-tech text-[10px] uppercase text-[var(--text-muted)]">
+                      <div className="font-mono-tech text-[11px] uppercase text-[var(--text-muted)]">
                         {ext.role} · {ext.org}
                       </div>
-                      <div className="font-semibold text-xs sm:text-sm mt-0.5">{ext.title}</div>
-                      <p className="text-[11px] text-[var(--text-secondary)] mt-1 leading-relaxed">
+                      <div className="font-semibold text-sm mt-0.5">{ext.title}</div>
+                      <p className="text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">
                         {ext.detail}
                       </p>
                     </div>
-                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <div className="flex flex-wrap items-center gap-4 pt-1">
                       {ext.link && (
                         <a
                           href={ext.link}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-mono-tech text-[10px] text-[var(--text-primary)] hover:underline"
+                          className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[var(--text-primary)] hover:underline"
                         >
                           reverse9.tech <ArrowUpRight className="w-3 h-3" />
                         </a>
@@ -230,15 +234,15 @@ export const ProfileSheet: React.FC<ProfileSheetProps> = ({ onInspectMedia }) =>
                       <button
                         type="button"
                         onClick={() => onInspectMedia(ext.image, ext.caption)}
-                        className="inline-flex items-center gap-1 font-mono-tech text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                        className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                       >
-                        <Camera className="w-3 h-3" /> Stage Photo
+                        <Camera className="w-3.5 h-3.5" /> Stage Photo
                       </button>
                       {ext.certImage && (
                         <button
                           type="button"
                           onClick={() => onInspectMedia(ext.certImage!, `${ext.title} Certificate`)}
-                          className="inline-flex items-center gap-1 font-mono-tech text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                          className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                         >
                           Certificate
                         </button>

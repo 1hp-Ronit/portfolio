@@ -6,7 +6,7 @@ import { RkMonogram } from './BrandIcons';
 export const BentoHero: React.FC = () => {
   const [istClock, setIstClock] = useState<{ day: string; time: string }>({
     day: 'Saturday',
-    time: '10:56',
+    time: '11:00',
   });
 
   useEffect(() => {
@@ -32,25 +32,25 @@ export const BentoHero: React.FC = () => {
   const quickBuilds = [
     {
       name: 'PulseNet',
-      sub: 'Demo Video',
+      sub: 'Demo',
       logo: '/logos/kotlin.svg',
       url: 'https://www.youtube.com/watch?v=SWFylELmyP4',
     },
     {
       name: 'Saksham',
-      sub: 'GitHub',
+      sub: 'Repo',
       logo: '/logos/python.svg',
       url: 'https://github.com/1hp-Ronit/SakshamEngine',
     },
     {
-      name: 'Pothole CV',
-      sub: 'Live App',
+      name: 'Pothole',
+      sub: 'Live',
       logo: '/logos/docker.svg',
       url: 'https://pothole-severity-detector.onrender.com/ui/',
     },
     {
       name: 'Veritas',
-      sub: 'GitHub',
+      sub: 'Repo',
       logo: '/logos/neo4j.svg',
       url: 'https://github.com/1hp-Ronit/Veritas',
     },
@@ -104,14 +104,14 @@ export const BentoHero: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pt-3 border-t border-[var(--border-subtle)] font-mono-tech text-[11px] tracking-[0.08em] uppercase">
+            <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pt-3 border-t border-[var(--border-subtle)] font-mono-tech text-xs tracking-[0.06em] uppercase">
               <a
                 href={PROFILE.github}
                 target="_blank"
                 rel="noreferrer"
                 className="text-[var(--text-primary)] hover:underline underline-offset-4 inline-flex items-center gap-1 whitespace-nowrap"
               >
-                GITHUB <ArrowUpRight className="w-3 h-3 opacity-60" />
+                GITHUB <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
               </a>
               <a
                 href={PROFILE.linkedin}
@@ -119,13 +119,13 @@ export const BentoHero: React.FC = () => {
                 rel="noreferrer"
                 className="text-[var(--text-primary)] hover:underline underline-offset-4 inline-flex items-center gap-1 whitespace-nowrap"
               >
-                LINKEDIN <ArrowUpRight className="w-3 h-3 opacity-60" />
+                LINKEDIN <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
               </a>
               <a
                 href={`mailto:${PROFILE.email}`}
                 className="text-[var(--text-primary)] hover:underline underline-offset-4 inline-flex items-center gap-1 whitespace-nowrap"
               >
-                EMAIL <ArrowUpRight className="w-3 h-3 opacity-60" />
+                EMAIL <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
               </a>
               <a
                 href={PROFILE.twitter}
@@ -133,7 +133,7 @@ export const BentoHero: React.FC = () => {
                 rel="noreferrer"
                 className="text-[var(--text-primary)] hover:underline underline-offset-4 inline-flex items-center gap-1 whitespace-nowrap"
               >
-                X (TWITTER) <ArrowUpRight className="w-3 h-3 opacity-60" />
+                X (TWITTER) <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
               </a>
             </div>
           </div>
@@ -147,7 +147,7 @@ export const BentoHero: React.FC = () => {
             />
           </div>
 
-          {/* TOP-RIGHT STACK: LOCATION / EDUCATION + WORKS */}
+          {/* TOP-RIGHT STACK: LOCATION + WORKS */}
           <div className="md:col-span-3 flex flex-col gap-[6px]">
             <div className="bento-card p-5 flex flex-col justify-between min-h-[115px]">
               <div className="flex items-center justify-between">
@@ -155,6 +155,7 @@ export const BentoHero: React.FC = () => {
                 <a
                   href={`mailto:${PROFILE.email}`}
                   title="Send email"
+                  aria-label="Send email"
                   className="bento-arrow-btn !w-7 !h-7"
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -240,7 +241,7 @@ export const BentoHero: React.FC = () => {
               <div>
                 <span className="text-xs text-[var(--text-secondary)] block">Direct Links</span>
                 <h2 className="font-mono-tech text-sm sm:text-base uppercase font-medium mt-1 leading-snug text-[var(--text-primary)]">
-                  PROJECTS &amp; LIVE REDIRECTS
+                  PROJECTS &amp; REDIRECTS
                 </h2>
               </div>
               <a href="#projects" className="bento-arrow-btn" aria-label="Jump to projects">
@@ -256,13 +257,13 @@ export const BentoHero: React.FC = () => {
                   target="_blank"
                   rel="noreferrer"
                   title={`${item.name} — ${item.sub}`}
-                  className="group rounded-xl p-2.5 bg-white/[0.04] border border-white/[0.07] hover:bg-white/[0.08] hover:border-white/20 transition-all flex flex-col items-center text-center"
+                  className="rounded-lg py-2.5 px-1.5 bg-[var(--bg-inset)] hover:bg-[#242422] transition-colors flex flex-col items-center text-center"
                 >
                   <img src={item.logo} alt={item.name} className="w-6 h-6 object-contain" />
-                  <span className="font-mono-tech text-[10px] text-[var(--text-primary)] mt-2 truncate w-full">
+                  <span className="font-mono-tech text-[11px] text-[var(--text-primary)] mt-2 truncate w-full">
                     {item.name}
                   </span>
-                  <span className="font-mono-tech text-[9px] text-[var(--text-muted)] truncate w-full">
+                  <span className="font-mono-tech text-[11px] text-[var(--text-muted)] truncate w-full">
                     {item.sub}
                   </span>
                 </a>
@@ -280,23 +281,23 @@ export const BentoHero: React.FC = () => {
               <h2 className="font-mono-tech text-sm sm:text-base uppercase font-medium mt-1 leading-snug text-[var(--text-primary)]">
                 RECOGNITION &amp; CERTIFICATES
               </h2>
-              <div className="mt-4 space-y-2 font-mono-tech text-[11px] text-[var(--text-secondary)]">
-                <div className="flex justify-between">
+              <div className="mt-4 space-y-2 font-mono-tech text-xs text-[var(--text-secondary)]">
+                <div className="flex justify-between gap-2">
                   <span>TVS Credit E.P.I.C 8.0</span>
-                  <span className="text-[var(--text-primary)]">1ST PLACE</span>
+                  <span className="text-[var(--text-primary)] shrink-0">1ST PLACE</span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between gap-2">
                   <span>MUJ HackX 4.0</span>
-                  <span className="text-[var(--text-primary)]">TOP 13</span>
+                  <span className="text-[var(--text-primary)] shrink-0">TOP 13</span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between gap-2">
                   <span>CATALYST · AIT Pune</span>
-                  <span className="text-[var(--text-primary)]">3RD PLACE</span>
+                  <span className="text-[var(--text-primary)] shrink-0">3RD PLACE</span>
                 </div>
               </div>
             </div>
             <div className="flex justify-between items-center mt-3">
-              <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+              <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                 VIEW CERTIFICATES
               </span>
               <span className="bento-arrow-btn">
@@ -319,7 +320,7 @@ export const BentoHero: React.FC = () => {
                 <div
                   key={tool.name}
                   title={tool.name}
-                  className="aspect-square rounded-xl bg-white/[0.04] border border-white/[0.07] flex items-center justify-center p-2 hover:bg-white/[0.08] transition-colors"
+                  className="aspect-square rounded-lg bg-[var(--bg-inset)] flex items-center justify-center p-2 hover:bg-[#242422] transition-colors"
                 >
                   <img src={tool.src} alt={tool.name} className="w-6 h-6 object-contain" />
                 </div>

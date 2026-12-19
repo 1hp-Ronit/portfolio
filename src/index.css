@@ -5,20 +5,20 @@
     --bg-canvas: #0a0a0a;
     --bg-shell: #050505;
     --bg-card: #141414;
-    --bg-card-hover: #191919;
-    --bg-surface: #121212;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.16);
+    --bg-card-hover: #1a1a19;
+    --bg-inset: #1b1b1a;
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.18);
     --text-primary: #f2f2ee;
-    --text-secondary: #a1a19a;
-    --text-muted: #6c6c66;
+    --text-secondary: #b6b6ae;
+    --text-muted: #93938b;
   }
 
   html {
     scroll-behavior: smooth;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     color-scheme: dark;
   }
@@ -28,27 +28,46 @@
     background-color: var(--bg-canvas);
     color: var(--text-primary);
   }
+
+  ::selection {
+    background-color: #f2f2ee;
+    color: #0a0a0a;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+  }
 }
 
 .font-mono-tech {
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .font-display {
-  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-family: "Archivo", "IBM Plex Sans", sans-serif;
 }
 
-/* Matte Black Bento Frame & Cards */
+/* Matte Black Bento Grid & Cards */
 .bento-shell {
-  background-color: var(--bg-shell);
-  border: 1px solid var(--border-subtle);
-  border-radius: 26px;
-  padding: 6px;
+  padding: 0;
 }
 
 .bento-card {
   background-color: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 20px;
   position: relative;
   overflow: hidden;
@@ -65,7 +84,7 @@
   width: 34px;
   height: 34px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   background-color: rgba(255, 255, 255, 0.04);
   display: inline-flex;
   align-items: center;
@@ -93,6 +112,6 @@
   background: #0a0a0a;
 }
 ::-webkit-scrollbar-thumb {
-  background: #272725;
+  background: #2b2b28;
   border-radius: 999px;
 }

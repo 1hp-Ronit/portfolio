@@ -196,7 +196,7 @@ export const MORE_REPOS = [
   {
     name: 'Next-Gen-Search-Engine',
     lang: 'Python',
-    desc: 'Custom indexing and search ranking pipeline.',
+    desc: 'Custom indexing, tokenization, and relevance ranking engine.',
     url: 'https://github.com/1hp-Ronit/Next-Gen-Search-Engine',
   },
   {

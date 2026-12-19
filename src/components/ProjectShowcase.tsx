@@ -23,97 +23,65 @@ export const ProjectShowcase: React.FC = () => {
         </a>
       </div>
 
-      {/* Featured Project Spotlight with Real Video / Live Links / Architecture */}
-      <div className="bento-shell mb-8">
-        <div className="bento-card p-5 sm:p-7 space-y-6">
-          {/* Clean Project Tabs */}
-          <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[var(--border-subtle)]">
-            {PROJECTS.map((project) => {
-              const isSelected = project.id === active.id;
-              return (
-                <button
-                  key={project.id}
-                  type="button"
-                  onClick={() => setSelectedId(project.id)}
-                  className={`px-3.5 py-2 rounded-xl font-mono-tech text-xs transition-colors cursor-pointer inline-flex items-center gap-2 ${
-                    isSelected
-                      ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)] font-semibold'
-                      : 'bg-white/[0.04] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/[0.07]'
-                  }`}
-                >
-                  <img src={project.logo} alt="" className="w-4 h-4 object-contain" />
-                  <span>{project.title}</span>
-                </button>
-              );
-            })}
+      {/* Master-Detail Showcase Panel */}
+      <div className="matte-panel overflow-hidden mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Rail: Clean Project Index */}
+          <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-4 sm:p-5 flex flex-col justify-between">
+            <div className="divide-y divide-[var(--border-subtle)]">
+              {PROJECTS.map((project) => {
+                const isSelected = project.id === active.id;
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    onClick={() => setSelectedId(project.id)}
+                    className={`w-full py-3.5 px-3 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer rounded-lg ${
+                      isSelected
+                        ? 'bg-[var(--bg-inset)] text-[var(--text-primary)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/[0.02]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <img src={project.logo} alt="" className="w-5 h-5 object-contain shrink-0" />
+                      <span className="font-display text-sm sm:text-base font-semibold truncate">
+                        {project.title}
+                      </span>
+                    </div>
+                    <span className="font-mono-tech text-xs text-[var(--text-muted)] shrink-0">
+                      {project.year}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="pt-4 mt-4 border-t border-[var(--border-subtle)] font-mono-tech text-xs text-[var(--text-muted)]">
+              Select a build to inspect its architecture and links.
+            </div>
           </div>
 
-          {/* Selected Project Demonstration Body */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className={active.youtubeEmbed ? 'lg:col-span-6 space-y-4' : 'lg:col-span-7 space-y-4'}>
+          {/* Right Detail Pane: Real Media / Architecture / Direct Links */}
+          <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-white/[0.05] border border-[var(--border-subtle)] flex items-center justify-center p-2">
-                  <img src={active.logo} alt={active.title} className="w-6 h-6 object-contain" />
-                </div>
+                <img src={active.logo} alt={active.title} className="w-7 h-7 object-contain shrink-0" />
                 <div>
                   <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
                     {active.title}
                   </h3>
-                  <div className="font-mono-tech text-xs text-[var(--text-muted)]">
+                  <div className="font-mono-tech text-xs text-[var(--text-muted)] mt-0.5">
                     {active.year} · {active.stack.join(' · ')}
                   </div>
                 </div>
               </div>
 
-              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-[64ch]">
                 {active.summary}
               </p>
 
-              <ul className="space-y-2 pt-2 border-t border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-secondary)]">
-                {active.architecture.map((line, i) => (
-                  <li key={i} className="flex items-start gap-2.5">
-                    <span className="font-mono-tech text-[var(--text-primary)]">—</span>
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap gap-2.5 pt-2">
-                <a
-                  href={active.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 font-mono-tech text-xs px-4 py-2 rounded-xl bg-[var(--text-primary)] text-[var(--bg-canvas)] font-medium hover:opacity-90"
-                >
-                  <GitHubLogo className="w-3.5 h-3.5 invert" /> Source Repository
-                </a>
-                {active.liveUrl && (
-                  <a
-                    href={active.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono-tech text-xs px-4 py-2 rounded-xl border border-[var(--border-strong)] hover:bg-white/[0.06]"
-                  >
-                    Open Live App <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-                {active.videoUrl && (
-                  <a
-                    href={active.videoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono-tech text-xs px-4 py-2 rounded-xl border border-[var(--border-strong)] hover:bg-white/[0.06]"
-                  >
-                    <Play className="w-3.5 h-3.5 fill-current" /> Watch on YouTube
-                  </a>
-                )}
-              </div>
-            </div>
-
-            {/* Right Column: Real YouTube Demo Embed or Clean Technical Preview */}
-            <div className={active.youtubeEmbed ? 'lg:col-span-6' : 'lg:col-span-5'}>
-              {active.youtubeEmbed ? (
-                <div className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-black aspect-video">
+              {active.youtubeEmbed && (
+                <div className="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-black aspect-video max-w-xl">
                   <iframe
                     className="w-full h-full"
                     src={active.youtubeEmbed}
@@ -122,147 +90,71 @@ export const ProjectShowcase: React.FC = () => {
                     allowFullScreen
                   />
                 </div>
-              ) : (
-                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[#0d0d0d] p-5 space-y-4">
-                  <div className="flex items-center justify-between font-mono-tech text-xs text-[var(--text-muted)] pb-3 border-b border-[var(--border-subtle)]">
-                    <span>REPOSITORY &amp; RUNTIME</span>
-                    <span>{active.repoUrl.replace('https://github.com/', '')}</span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2.5">
-                    {active.stack.slice(0, 6).map((tech) => (
-                      <div
-                        key={tech}
-                        className="px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] font-mono-tech text-xs text-[var(--text-primary)] truncate text-center"
-                      >
-                        {tech}
-                      </div>
-                    ))}
-                  </div>
-                  {active.liveUrl ? (
-                    <a
-                      href={active.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="block p-4 rounded-xl bg-white/[0.04] border border-white/[0.1] hover:border-white/25 transition-colors"
-                    >
-                      <div className="font-mono-tech text-xs text-[var(--text-muted)]">LIVE DEPLOYMENT</div>
-                      <div className="font-mono-tech text-xs text-[var(--text-primary)] mt-1 flex items-center justify-between gap-2">
-                        <span className="truncate">{active.liveUrl}</span>
-                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                      </div>
-                    </a>
-                  ) : (
-                    <a
-                      href={active.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="block p-4 rounded-xl bg-white/[0.04] border border-white/[0.1] hover:border-white/25 transition-colors"
-                    >
-                      <div className="font-mono-tech text-xs text-[var(--text-muted)]">INSPECT CODEBASE</div>
-                      <div className="font-mono-tech text-xs text-[var(--text-primary)] mt-1 flex items-center justify-between gap-2">
-                        <span className="truncate">{active.repoUrl}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                      </div>
-                    </a>
-                  )}
-                </div>
+              )}
+
+              <ul className="space-y-2 pt-3 border-t border-[var(--border-subtle)] text-sm text-[var(--text-secondary)] max-w-2xl">
+                {active.architecture.map((line, i) => (
+                  <li key={i} className="flex items-start gap-2.5 leading-relaxed">
+                    <span className="font-mono-tech text-[var(--text-primary)] shrink-0">—</span>
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--border-subtle)]">
+              <a
+                href={active.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 font-mono-tech text-xs px-4 py-2.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-canvas)] font-medium hover:opacity-90"
+              >
+                <GitHubLogo className="w-3.5 h-3.5 invert" /> Source Repository
+              </a>
+              {active.liveUrl && (
+                <a
+                  href={active.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono-tech text-xs px-4 py-2.5 rounded-xl border border-[var(--border-strong)] hover:bg-white/[0.06]"
+                >
+                  Open Live App <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+              {active.videoUrl && (
+                <a
+                  href={active.videoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono-tech text-xs px-4 py-2.5 rounded-xl border border-[var(--border-strong)] hover:bg-white/[0.06]"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" /> Watch on YouTube
+                </a>
               )}
             </div>
           </div>
         </div>
       </div>
 
-      {/* All 6 Projects Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {PROJECTS.map((project) => (
-          <article
-            key={project.id}
-            className="matte-panel p-5 flex flex-col justify-between hover:border-[var(--border-strong)] transition-colors"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-3 mb-3">
-                <div className="flex items-center gap-2.5">
-                  <img src={project.logo} alt={project.title} className="w-5 h-5 object-contain" />
-                  <h3 className="font-display text-lg font-semibold">{project.title}</h3>
-                </div>
-                <span className="font-mono-tech text-xs text-[var(--text-muted)]">{project.year}</span>
-              </div>
-
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-3">
-                {project.summary}
-              </p>
-
-              <div className="font-mono-tech text-[11px] text-[var(--text-muted)] mt-3">
-                {project.stack.slice(0, 4).join(' · ')}
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-4 mt-4 border-t border-[var(--border-subtle)] font-mono-tech text-xs">
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedId(project.id);
-                  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="text-[var(--text-primary)] hover:underline underline-offset-4 cursor-pointer"
-              >
-                {project.id === active.id ? 'Selected' : 'Inspect'}
-              </button>
-
-              <div className="flex items-center gap-3">
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1"
-                  >
-                    Live <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-                {project.videoUrl && (
-                  <a
-                    href={project.videoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1"
-                  >
-                    Demo <Play className="w-3 h-3" />
-                  </a>
-                )}
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1"
-                >
-                  GitHub <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      {/* Other Repositories */}
-      <div className="mt-6 matte-panel p-5">
-        <div className="font-mono-tech text-xs uppercase tracking-wider text-[var(--text-muted)] mb-3">
+      {/* Other Repositories — Flat Architectural Row (No Nested Cards) */}
+      <div className="matte-panel p-5 sm:p-6">
+        <div className="font-mono-tech text-xs uppercase tracking-wider text-[var(--text-muted)] mb-4">
           Other Repositories
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {MORE_REPOS.map((repo) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-5 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)]">
+          {MORE_REPOS.map((repo, idx) => (
             <a
               key={repo.name}
               href={repo.url}
               target="_blank"
               rel="noreferrer"
-              className="p-3.5 rounded-xl bg-white/[0.02] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors block"
+              className={`group block pt-4 sm:pt-0 ${idx > 0 ? 'sm:pl-5' : ''}`}
             >
-              <div className="flex items-center justify-between font-mono-tech text-xs font-semibold">
+              <div className="flex items-center justify-between font-mono-tech text-xs font-semibold text-[var(--text-primary)] group-hover:underline underline-offset-4">
                 <span>{repo.name}</span>
-                <span className="text-[10px] text-[var(--text-muted)]">{repo.lang}</span>
+                <span className="text-[11px] text-[var(--text-muted)]">{repo.lang}</span>
               </div>
-              <p className="text-xs text-[var(--text-secondary)] mt-1 leading-snug">{repo.desc}</p>
+              <p className="text-sm text-[var(--text-secondary)] mt-1.5 leading-snug">{repo.desc}</p>
             </a>
           ))}
         </div>

@@ -21,7 +21,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
         {ACHIEVEMENTS.map((item: AchievementItem) => (
           <article key={item.id} className="matte-panel p-5 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-2 mb-3 font-mono-tech text-[11px]">
+              <div className="flex items-center justify-between gap-2 mb-3 font-mono-tech text-xs">
                 <span className="text-[var(--text-primary)] font-medium">{item.rank}</span>
                 <span className="text-[var(--text-muted)]">{item.date}</span>
               </div>
@@ -36,17 +36,17 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                   alt={`${item.title} certificate`}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                 />
-                <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 font-mono-tech text-[10px] px-2.5 py-1 rounded-lg bg-black/85 text-white border border-white/15">
+                <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 font-mono-tech text-[11px] px-2.5 py-1 rounded-lg bg-black/85 text-white border border-white/15">
                   <Eye className="w-3 h-3" /> View
                 </span>
               </button>
 
               <h3 className="font-display text-lg font-semibold leading-snug">{item.title}</h3>
               <div className="font-mono-tech text-xs text-[var(--text-muted)] mt-1 flex items-center gap-1.5">
-                <Award className="w-3.5 h-3.5" /> {item.org}
+                <Award className="w-3.5 h-3.5 shrink-0" /> {item.org}
               </div>
 
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-3 leading-relaxed">
+              <p className="text-sm text-[var(--text-secondary)] mt-3 leading-relaxed">
                 {item.summary}
               </p>
             </div>
@@ -55,18 +55,18 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => onInspectCertificate(item.certificateImage, item.title)}
-                className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] hover:border-[var(--border-strong)] cursor-pointer"
+                className="inline-flex items-center gap-1.5 font-mono-tech text-xs px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] hover:border-[var(--border-strong)] cursor-pointer"
               >
-                <Eye className="w-3 h-3" /> Certificate
+                <Eye className="w-3.5 h-3.5" /> Certificate
               </button>
               {item.videoUrl && (
                 <a
                   href={item.videoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] px-3 py-1.5 rounded-lg bg-[var(--text-primary)] text-[var(--bg-canvas)] font-medium hover:opacity-90"
+                  className="inline-flex items-center gap-1.5 font-mono-tech text-xs px-3 py-1.5 rounded-lg bg-[var(--text-primary)] text-[var(--bg-canvas)] font-medium hover:opacity-90"
                 >
-                  <Play className="w-3 h-3 fill-current" /> {item.videoLabel}
+                  <Play className="w-3.5 h-3.5 fill-current" /> {item.videoLabel}
                 </a>
               )}
             </div>
