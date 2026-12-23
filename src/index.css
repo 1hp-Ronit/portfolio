@@ -2,16 +2,18 @@
 
 @layer base {
   :root {
-    --bg-canvas: #0a0a0a;
-    --bg-shell: #050505;
-    --bg-card: #141414;
-    --bg-card-hover: #1a1a19;
-    --bg-inset: #1b1b1a;
-    --border-subtle: rgba(255, 255, 255, 0.09);
-    --border-strong: rgba(255, 255, 255, 0.18);
-    --text-primary: #f2f2ee;
-    --text-secondary: #b6b6ae;
-    --text-muted: #93938b;
+    --bg-canvas: #09090b;
+    --bg-surface: #111113;
+    --bg-surface-elevated: #17171a;
+    --bg-inset: #1d1d21;
+    --border-hairline: rgba(244, 242, 236, 0.1);
+    --border-strong: rgba(244, 242, 236, 0.24);
+    --text-primary: #f4f2ec;
+    --text-secondary: #b0aca2;
+    --text-muted: #8a867c;
+    --accent: #ff4f1f;
+    --accent-soft: rgba(255, 79, 31, 0.12);
+    --accent-border: rgba(255, 79, 31, 0.4);
   }
 
   html {
@@ -20,6 +22,7 @@
     color: var(--text-primary);
     font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     color-scheme: dark;
   }
 
@@ -27,11 +30,12 @@
     margin: 0;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
+    overflow-x: clip;
   }
 
   ::selection {
-    background-color: #f2f2ee;
-    color: #0a0a0a;
+    background-color: var(--accent);
+    color: #09090b;
   }
 
   h1,
@@ -45,10 +49,19 @@
   }
 
   a:focus-visible,
-  button:focus-visible {
-    outline: 2px solid var(--text-primary);
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+}
+
+.font-display {
+  font-family: "Archivo", "IBM Plex Sans", sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
 }
 
 .font-mono-tech {
@@ -56,84 +69,94 @@
   font-variant-numeric: tabular-nums;
 }
 
-.font-display {
-  font-family: "Archivo", "IBM Plex Sans", sans-serif;
+/* Subtle architectural grain overlay for tactile print surface */
+.paper-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
 }
 
-/* Matte Black Bento Grid & Cards */
-.bento-shell {
-  padding: 0;
+/* Fine blueprint grid used inside schematic plates */
+.schematic-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 242, 236, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 242, 236, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-.bento-card {
-  background-color: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 20px;
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.bento-interactive:hover {
-  transform: translateY(-2px);
-  background-color: var(--bg-card-hover);
-  border-color: var(--border-strong);
-}
-
-.bento-arrow-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background-color: rgba(255, 255, 255, 0.04);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.bento-interactive:hover .bento-arrow-btn {
-  transform: translate(1px, -1px);
-  background-color: var(--text-primary);
-  color: var(--bg-canvas);
-}
-
-.matte-panel {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 20px;
-}
-
-/* Smooth animated detail panel (grid-row expansion + content settle) */
-.detail-drawer {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
+/* Architectural plate surface */
+.plate {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
   transition:
-    grid-template-rows 360ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
-    margin-top 360ms cubic-bezier(0.16, 1, 0.3, 1);
-  margin-top: 0;
+    border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.detail-drawer[data-open="true"] {
-  grid-template-rows: 1fr;
+.plate-interactive:hover {
+  border-color: var(--border-strong);
+  background-color: #141417;
+}
+
+/* Soft grayscale-to-color hover for tech icons so stack never looks like sticker soup */
+.stack-icon {
+  filter: grayscale(1) brightness(1.12) contrast(0.95);
+  opacity: 0.78;
+  transition: filter 220ms ease, opacity 220ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .stack-icon,
+.stack-item:hover .stack-icon {
+  filter: grayscale(0) brightness(1) contrast(1);
   opacity: 1;
-  margin-top: 16px;
+  transform: scale(1.06);
 }
 
-.detail-drawer-inner {
-  overflow: hidden;
+/* Signature registration crosshair corners for portrait / featured frames */
+.reg-frame {
+  position: relative;
+}
+.reg-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(244, 242, 236, 0.35);
+  pointer-events: none;
+  z-index: 10;
+  transition: border-color 260ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reg-frame:hover .reg-corner {
+  border-color: var(--accent);
 }
 
-.detail-drawer[data-open="true"] .detail-drawer-content {
-  animation: drawerContentIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+/* Live signal pulse dot */
+@keyframes signalPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 79, 31, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(255, 79, 31, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 79, 31, 0);
+  }
 }
 
-@keyframes drawerContentIn {
+.signal-dot {
+  animation: signalPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Subtle reveal animation for hero and modals */
+@keyframes riseIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -141,21 +164,123 @@
   }
 }
 
-/* Clean horizontal rail scrollbar */
-.horizontal-rail {
-  scrollbar-width: thin;
-  scrollbar-color: #2b2b28 transparent;
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-rise {
+  animation: riseIn 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal {
+  animation: modalIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop {
+  animation: backdropIn 220ms ease both;
+}
+
+.flow-line {
+  stroke-dasharray: 4 4;
+  animation: dashFlow 1.6s linear infinite;
+}
+
+/* Scroll-triggered reveal elements */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 640ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scroll-linked hairline indicator via pure CSS where supported */
+@keyframes growScaleX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.scroll-progress-bar {
+  transform-origin: left center;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    animation: growScaleX linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  transform: translateY(-160%);
+  background: var(--accent);
+  color: #09090b;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: transform 180ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .detail-drawer {
-    transition: opacity 150ms ease;
+  html {
+    scroll-behavior: auto;
   }
-  .detail-drawer[data-open="true"] .detail-drawer-content {
-    animation: none;
+  .animate-rise,
+  .animate-modal,
+  .animate-backdrop,
+  .signal-dot,
+  .flow-line {
+    animation: none !important;
   }
-  .bento-interactive:hover {
-    transform: none;
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .scroll-progress-bar {
+    animation: none !important;
   }
 }
 
@@ -164,9 +289,12 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #09090b;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2b2b28;
+  background: #2b2b30;
   border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #404047;
 }
